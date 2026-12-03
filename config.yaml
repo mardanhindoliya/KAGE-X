@@ -1,0 +1,28 @@
+# Centralized Configuration for Trishul ST-GNN
+
+# Model Architecture
+model:
+  node_in_features: 22
+  gcn_hidden: 32
+  gcn_out: 64
+  lstm_hidden: 64
+  num_classes: 1  # 1 for binary risk score [0, 1]
+
+# Training Parameters
+train:
+  lr: 0.001
+  batch_size: 8
+  epochs: 50
+  save_dir: "checkpoints"
+  device: "auto"  # "cuda", "cpu", or "auto"
+  early_stopping_patience: 10
+
+# Data Parameters
+data:
+  dataset_root: "data/xd_violence"
+  cache_dir: "data/processed_graphs"
+  video_fps: 30
+  window_size: 30
+  limit_samples: 250  # Increased limit so it loads all 200 videos once they are processed
+  img_width: 1920
+  img_height: 1080
